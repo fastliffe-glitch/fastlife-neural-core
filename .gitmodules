@@ -1,0 +1,9 @@
+[submodule "upstream/deepseek-harness"]
+	path = upstream/deepseek-harness
+	url = https://github.com/fastliffe-glitch/deepseek-harness.git
+	branch = fastlife-code
+
+[submodule "upstream/heretic"]
+	path = upstream/heretic
+	url = https://github.com/Vinay-Umrethe/heretic.git
+	branch = master

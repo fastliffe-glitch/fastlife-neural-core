@@ -2,39 +2,37 @@
 
 Open-source modular platform combining an agent orchestration runtime with an isolated model-research workflow.
 
-> **Status: bootstrap / architecture scaffold.** This repository does not yet contain a merged copy of either upstream project, nor does it claim a working Heretic execution pipeline. Integrations will be added only after source, dependency, licence and test audits.
+> **Status: early integration.** The upstream projects remain separately pinned submodules. A supervised DeepSeek Harness headless runner and a non-invasive Heretic CLI preflight adapter now exist. No real model transformation or model-backed end-to-end run is claimed yet.
 
 ## Upstream projects
 
-- [DeepSeek Harness](https://github.com/fastliffe-glitch/deepseek-harness) — intended orchestration base; reference branch: `fastlife-code`.
-- [Heretic community-maintained repository](https://github.com/Vinay-Umrethe/heretic) — isolated model-research component; upstream default branch: `master`.
+- [DeepSeek Harness](https://github.com/fastliffe-glitch/deepseek-harness) — orchestration base; reference branch: fastlife-code.
+- [Heretic community-maintained repository](https://github.com/Vinay-Umrethe/heretic) — isolated model-research component; upstream default branch: master.
 
 These repositories are inputs only. Never push to either upstream from this project.
 
 ## Architecture
 
-- **Agent Engine:** orchestration and plugin runtime based on DeepSeek Harness.
-- **Model Gateway:** provider-neutral interface for local and hosted inference backends (including optional Ollama).
-- **Model Lab:** isolated adapter around Heretic; model transformation is opt-in and separately evaluated.
+- **Agent Engine:** supervised one-task runner around DeepSeek Harness headless mode, with JSON event parsing and explicit completion checks.
+- **Model Gateway:** provider-neutral interface for local and hosted inference backends (including optional Ollama); planned.
+- **Model Lab:** isolated Heretic boundary; currently only probes CLI availability. Model transformations remain disabled.
 - **Safety & Policy:** explicit permissions, safe defaults, audit events and human approval for sensitive actions.
 - **Observability:** truthful agent/job state, logs, versions and test results. Never fabricate activity.
 
-## Current phase
+## Current implementation
 
-1. Record provenance and licence boundaries.
-2. Define stable API contracts between the agent runtime and model lab.
-3. Build isolated adapters and contract tests.
-4. Import upstream code only after compatibility, security and licence review.
-5. Add CI and reproducible setup instructions.
-
-## Licence
-
-This repository contains components with different licences. Read [docs/LICENSING.md](docs/LICENSING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before copying, modifying, redistributing or deploying any component. There is intentionally no blanket licence claim for all upstream code.
-
-## Safety
-
-Read [SECURITY.md](SECURITY.md). Heretic's upstream default configuration is designed for refusal suppression; FASTLIFE NEURAL CORE will not enable that behavior by default. Every model transformation must be explicitly configured, isolated and evaluated.
+- Upstream commits are pinned and verified by CI.
+- The Agent Engine wrapper uses workspace-write permission mode, approval-policy ask, no extra directory grants, no shell, and a timeout.
+- The Heretic adapter only invokes the CLI help command. It never loads weights, downloads datasets, uses a GPU or starts a transformation.
+- Adapter unit tests run in CI using deterministic fake executables.
+- A real Harness build and model-backed end-to-end test remain pending.
 
 ## Development
 
-The initial project scaffold is documentation and interface planning only. No model weights, API keys, credentials or generated model artifacts belong in Git.
+See docs/UPSTREAM_INTEGRATION_FINDINGS.md, docs/ARCHITECTURE.md, docs/INTEGRATION_PLAN.md and docs/LICENSING.md.
+
+Install each Python adapter only in the environment where its host runtime is configured. Do not commit credentials, model weights, datasets, caches or generated artifacts.
+
+## Licence
+
+This repository contains components with different licences. Read docs/LICENSING.md and THIRD_PARTY_NOTICES.md before copying, modifying, redistributing or deploying any component. There is intentionally no blanket licence claim for all upstream code.

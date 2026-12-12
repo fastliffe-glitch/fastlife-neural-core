@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - integration/**
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout with pinned submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate JSON contract and source lock
+        run: |
+          python -m json.tool contracts/model-job.schema.json > /dev/null
+          python -m json.tool UPSTREAM.lock.json > /dev/null
+          python scripts/verify_upstream_pins.py
+
+      - name: Test supervised Harness adapter
+        run: PYTHONPATH=services/agent-engine/src python -m unittest discover -s services/agent-engine/tests -v
+
+      - name: Test Heretic preflight adapter
+        run: PYTHONPATH=services/heretic-adapter/src python -m unittest discover -s services/heretic-adapter/tests -v

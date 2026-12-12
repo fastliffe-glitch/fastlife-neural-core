@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-12",
+  "policy": "Pinned references only; no upstream repository is modified by this project.",
+  "sources": [
+    {
+      "name": "DeepSeek Harness",
+      "repository": "https://github.com/fastliffe-glitch/deepseek-harness",
+      "reference_branch": "fastlife-code",
+      "commit": "4a1bba5692b8a58fa39364825ff84273433bf68b",
+      "license": "MIT",
+      "local_path": "upstream/deepseek-harness"
+    },
+    {
+      "name": "Heretic community-maintained",
+      "repository": "https://github.com/Vinay-Umrethe/heretic",
+      "reference_branch": "master",
+      "commit": "ef05db7d05238808b1e84ef3436b9d049b1afec0",
+      "license": "AGPL-3.0",
+      "local_path": "upstream/heretic"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastlife-agent-engine"
+version = "0.1.0"
+description = "Supervised runner boundary for the pinned DeepSeek Harness headless profile"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+fastlife-agent = "fastlife_agent_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

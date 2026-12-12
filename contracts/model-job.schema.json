@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fastliffe-glitch/fastlife-neural-core/contracts/model-job.schema.json",
+  "title": "FASTLIFE Model Lab Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "operation", "input_model", "config", "approval"],
+  "properties": {
+    "job_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "operation": { "type": "string", "enum": ["evaluate", "transform"] },
+    "input_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_ref", "revision"],
+      "properties": {
+        "model_ref": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    },
+    "config": { "type": "object", "description": "Reviewed config reference; never embed secrets." },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approved", "approved_by"],
+      "properties": {
+        "approved": { "type": "boolean" },
+        "approved_by": { "type": "string" },
+        "approved_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "resource_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 86400 },
+        "max_memory_mb": { "type": "integer", "minimum": 512 },
+        "network_access": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

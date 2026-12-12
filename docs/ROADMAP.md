@@ -4,18 +4,22 @@
 - [x] Confirm public destination repository.
 - [x] Record upstream repositories and initial licence metadata.
 - [x] Create architecture scaffold branch.
-- [ ] Pin exact upstream commits and complete source audit.
+- [x] Pin exact upstream commits and verify pins in CI.
+- [x] Inspect primary package manifests, safety notes and Heretic configuration.
 
 ## Foundation
+- [x] Supervised Harness headless runner adapter.
+- [x] Heretic CLI preflight adapter (no model execution).
+- [x] Unit tests for both adapter boundaries.
+- [x] CI for pin verification and adapter unit tests.
 - [ ] Model Gateway interface and provider adapters.
-- [ ] Model Lab job contract and worker lifecycle.
-- [ ] Policy checks and audit event format.
-- [ ] Contract tests and CI.
+- [ ] Unified policy/audit event schema and persistent job store.
 
 ## Integration
-- [ ] Heretic isolated worker with reviewed configuration.
-- [ ] Harness integration pinned to audited commit.
-- [ ] End-to-end test with a small test model.
+- [ ] Build and verify the pinned Harness CLI in a reproducible environment.
+- [ ] Real model-backed Harness end-to-end test.
+- [ ] Heretic isolated worker with reviewed non-default configuration.
+- [ ] Small-model Heretic integration test with resource quotas.
 - [ ] Evaluation, promotion and rollback workflow.
 
 ## Release
